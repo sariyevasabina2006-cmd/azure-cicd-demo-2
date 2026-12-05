@@ -1,0 +1,9 @@
+<!DOCTYPE html>
+<html>
+<head>
+  <title>Azure CI/CD Demo</title>
+</head>
+<body>
+  <h1>Salam! GitHub Actions ilə avtomatik deploy olundu.</h1>
+</body>
+</html>
