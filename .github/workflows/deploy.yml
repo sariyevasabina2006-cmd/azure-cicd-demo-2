@@ -1,4 +1,4 @@
-name: CI Pipeline Demo
+name: Deploy to Azure Web App
 
 on:
   push:
@@ -6,13 +6,15 @@ on:
       - main
 
 jobs:
-  build:
+  build-and-deploy:
     runs-on: ubuntu-latest
     steps:
       - name: Checkout repository
         uses: actions/checkout@v4
 
-      - name: Verify repository files
-        run: |
-          ls -la
-          echo "CI pipeline completed successfully"
+      - name: Deploy to Azure Web App
+        uses: azure/webapps-deploy@v3
+        with:
+          app-name: 'nigar-cicd-demo-11'
+          publish-profile: ${{ secrets.AZURE_WEBAPP_PUBLISH_PROFILE }}
+          package: '.'
